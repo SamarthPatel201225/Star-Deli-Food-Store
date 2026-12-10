@@ -1,1 +1,67 @@
+const products = [
+  { name: "Lay's Classic",              price: 2.50, emoji: "🥔" },
+  { name: "Lay's Barbecue",             price: 2.50, emoji: "🍖" },
+  { name: "Lay's Sour Cream & Onion",   price: 2.50, emoji: "🧅" },
+  { name: "Popcorn",                    price: 2.00, emoji: "🍿" },
+  { name: "Classic Lemonade",           price: 1.75, emoji: "🍋" },
+  { name: "Sprite",                     price: 1.75, emoji: "🥤" },
+  { name: "Whole Milk",                 price: 3.99, emoji: "🥛" }
+];
 
+let cart = [];
+
+const productsDiv = document.getElementById("products");
+const cartList = document.getElementById("cart-items");
+const totalSpan = document.getElementById("total");
+
+products.forEach(function (item) {
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML =
+    '<div class="emoji">' + item.emoji + "</div>" +
+    "<h3>" + item.name + "</h3>" +
+    '<div class="price">$' + item.price.toFixed(2) + "</div>";
+
+  const btn = document.createElement("button");
+  btn.textContent = "Add to Cart";
+  btn.onclick = function () {
+    cart.push(item);
+    updateCart();
+  };
+
+  card.appendChild(btn);
+  productsDiv.appendChild(card);
+});
+
+function updateCart() {
+  cartList.innerHTML = "";
+  let total = 0;
+
+  cart.forEach(function (item, index) {
+    const li = document.createElement("li");
+    li.textContent = item.name + " - $" + item.price.toFixed(2);
+
+    const removeBtn = document.createElement("button");
+    removeBtn.textContent = "Remove";
+    removeBtn.onclick = function () {
+      cart.splice(index, 1);
+      updateCart();
+    };
+
+    li.appendChild(removeBtn);
+    cartList.appendChild(li);
+    total += item.price;
+  });
+
+  totalSpan.textContent = total.toFixed(2);
+}
+
+document.getElementById("checkout").onclick = function () {
+  if (cart.length === 0) {
+    alert("Your cart is empty.");
+    return;
+  }
+  alert("This is a prototype. No real purchase was made. Thank you!");
+  cart = [];
+  updateCart();
+};
